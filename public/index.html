@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Groundwork — Infrastructure Reporting</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <!-- Auth screen -->
+  <div id="authView" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="eyebrow">MUNICIPAL FIELD BOARD</div>
+      <h1 class="brand">Ground<span>work</span></h1>
+      <p class="auth-sub">Sign in to report or track local infrastructure issues.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="login">Sign in</button>
+        <button class="tab-btn" data-tab="register">Create account</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <label>Username<input name="username" autocomplete="username" required /></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
+        <div class="form-error" id="loginError"></div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="24" /></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="8" /></label>
+        <div class="hint">3-24 characters (letters/numbers/underscore) · password 8+ characters</div>
+        <div class="hint" id="firstUserHint">The first account created becomes a resolver, so someone can manage roles.</div>
+        <div class="form-error" id="registerError"></div>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main app -->
+  <div id="appView" class="app-shell hidden">
+    <div class="container">
+      <div class="topbar">
+        <div class="user-chip">
+          <span id="userBadgeRole" class="role-pill"></span>
+          <span id="userBadgeName"></span>
+        </div>
+        <div class="topbar-actions">
+          <button id="adminBtn" class="link-btn hidden">Manage board</button>
+          <button id="logoutBtn" class="link-btn">Sign out</button>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div>
+          <div class="eyebrow">MUNICIPAL FIELD BOARD</div>
+          <h1 class="brand">Ground<span>work</span></h1>
+          <p class="hero-sub">Report what's broken around you — potholes, outages, leaks, hazards. Every report becomes a ticket the whole board can track.</p>
+        </div>
+        <button id="newReportBtn" class="btn btn-primary">+ File a Report</button>
+      </div>
+
+      <div id="statsRail" class="stats-rail"></div>
+
+      <div id="statusFilters" class="filter-row"></div>
+      <div id="categoryFilters" class="filter-row"></div>
+
+      <div id="boardError" class="save-error"></div>
+      <div id="ticketsGrid" class="tickets-grid"></div>
+      <div id="emptyState" class="empty-state hidden"></div>
+    </div>
+  </div>
+
+  <!-- New report modal -->
+  <div id="reportModal" class="overlay hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow small">NEW WORK ORDER</div>
+          <div class="modal-title">File a Report</div>
+        </div>
+        <button class="icon-btn" data-close="reportModal">✕</button>
+      </div>
+      <form id="reportForm">
+        <label class="field-label">What's the issue?
+          <input name="title" required maxlength="200" placeholder="e.g. Deep pothole outside 42 Elm St" />
+        </label>
+        <div class="field-label">Category</div>
+        <div id="categoryPicker" class="chip-row"></div>
+        <label class="field-label">Location
+          <input name="location" required maxlength="200" placeholder="Street, cross-street, or landmark" />
+        </label>
+        <label class="field-label">Details (optional)
+          <textarea name="description" rows="3" maxlength="2000" placeholder="Anything crews should know"></textarea>
+        </label>
+        <div class="field-label">Severity</div>
+        <div id="severityPicker" class="chip-row"></div>
+        <div class="form-error" id="reportError"></div>
+        <button type="submit" class="btn btn-primary btn-block">Submit Report</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ticket detail modal -->
+  <div id="detailModal" class="overlay hidden">
+    <div class="modal" id="detailModalInner"></div>
+  </div>
+
+  <!-- Admin modal -->
+  <div id="adminModal" class="overlay hidden">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow small">RESOLVER TOOLS</div>
+          <div class="modal-title">Manage Board</div>
+        </div>
+        <button class="icon-btn" data-close="adminModal">✕</button>
+      </div>
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-admin-tab="users">People</button>
+        <button class="tab-btn" data-admin-tab="log">Audit Log</button>
+      </div>
+      <div id="adminUsers"></div>
+      <div id="adminLog" class="hidden"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
